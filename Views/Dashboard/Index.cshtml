@@ -1,0 +1,30 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>Dashboard</h1>
+<p>Total Events: @ViewBag.TotalEvents</p>
+<h3>Low stock</h3>
+<ul>
+@foreach(var e in ViewBag.LowStock){
+    <li>@e.Title - @e.AvailableTickets tickets left</li>
+}
+</ul>
+
+<canvas id="salesChart" width="400" height="200"></canvas>
+
+@section scripts {
+<script>
+async function loadChart(){
+    const res = await fetch('/Dashboard/SalesByCategory');
+    const data = await res.json();
+    const labels = data.map(x=>x.Category);
+    const values = data.map(x=>x.Count);
+    const ctx = document.getElementById('salesChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: { labels: labels, datasets: [{ label: 'Sales', data: values }] }
+    });
+}
+loadChart();
+</script>
+}

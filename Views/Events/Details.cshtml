@@ -1,0 +1,10 @@
+@model VirtualEventTicketingSystem.Models.Event
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>@Model.Title</h2>
+<p>Category: @Model.Category</p>
+<p>Date: @Model.Date</p>
+<p>Price: $@Model.Price</p>
+<p>Available Tickets: @Model.AvailableTickets</p>
+<p><a href="/Purchases/Create?eventId=@Model.Id">Buy Tickets</a></p>

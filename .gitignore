@@ -1,0 +1,11 @@
+bin/
+obj/
+*.db
+eventsdb
+*.user
+.vs/
+*.log
+logs/
+*.sqlite
+*.DS_Store
+**/publish/

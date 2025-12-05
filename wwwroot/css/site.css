@@ -1,0 +1,32 @@
+body{ font-family: Arial, sans-serif; margin:20px; }
+nav{ margin-bottom: 10px; }
+.container{ max-width:900px; margin:auto; }
+a{ color: #0066cc; text-decoration:none; }
+
+
+/* Live Search Styles */
+#searchResults {
+    display: none;
+}
+
+#searchResults:not(:empty) {
+    display: block;
+}
+
+.search-result-item:hover {
+    background-color: #f8f9fa;
+}
+
+.search-results-container {
+    padding: 15px;
+}
+
+/* Cart Badge */
+#cartCountBadge {
+    font-size: 0.7rem;
+}
+
+/* Stock Badges */
+.badge {
+    font-size: 0.85rem;
+}

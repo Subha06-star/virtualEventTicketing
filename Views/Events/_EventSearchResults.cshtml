@@ -1,0 +1,41 @@
+@using VirtualEventTicketingSystem.Models
+@model IEnumerable<Event>
+
+@if (Model != null && Model.Any())
+{
+    <div class="search-results-container">
+        @foreach (var item in Model)
+        {
+            <div class="search-result-item border-bottom pb-3 mb-3">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5 class="mb-1">
+                            <a asp-controller="Events" asp-action="Details" asp-route-id="@item.Id">
+                                @item.Title
+                            </a>
+                        </h5>
+                        <p class="mb-1 text-muted small">@item.Description</p>
+                        <span class="badge bg-info">@item.Category</span>
+                        <span class="text-muted small ms-2">
+                            <i class="bi bi-calendar"></i> @item.Date.ToString("MMM dd, yyyy")
+                        </span>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <h6 class="text-primary">$@item.Price</h6>
+                        <span class="text-muted small" data-event-id="@item.Id" data-stock-indicator>
+                            Checking availability...
+                        </span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="bi bi-search"></i> No events found matching your search.
+    </div>
+}
+
+

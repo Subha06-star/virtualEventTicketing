@@ -1,0 +1,24 @@
+@model IEnumerable<VirtualEventTicketingSystem.Models.Event>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var query = Context.Request.Query["q"].ToString();
+}
+
+<h2>Events</h2>
+
+<form method="get" class="mb-3">
+    <input name="q" placeholder="Search by title" value="@query" class="form-control mb-2" />
+    <select name="category" class="form-select mb-2">
+        <option value="">All Categories</option>
+        @* Optionally populate categories dynamically *@
+    </select>
+    <select name="sort" class="form-select mb-2">
+        <option value="title">Title</option>
+        <option value="date">Date</option>
+        <option value="price">Price</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
+@await Html.PartialAsync("_EventSearchResults", Model)
+
